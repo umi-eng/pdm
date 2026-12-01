@@ -7,6 +7,7 @@ use ::umi_pdm_messages::pdm20::Control;
 use ::umi_pdm_messages::pdm20::ControlMuxM0;
 use ::umi_pdm_messages::pdm20::CurrentSense;
 use ::umi_pdm_messages::pdm20::CurrentSenseMuxIndex;
+use ::umi_pdm_messages::pdm20::Power;
 use ::umi_pdm_messages::pdm20::pgn;
 use ::umi_pdm_messages::pdm20::slot;
 use embedded_can::Frame;
@@ -20,6 +21,8 @@ use saelient::diagnostic::Pointer;
 use saelient::diagnostic::Status;
 use saelient::prelude::*;
 use saelient::signal;
+use saelient::slot::SaeEC06;
+use saelient::slot::SaeEV06;
 use saelient::slot::SaePC03;
 use saelient::transport::ClearToSend;
 use saelient::transport::DataTransfer;
@@ -334,6 +337,40 @@ impl Pdm20 {
                 return Ok(current);
             }
         }
+    }
+
+    /// Get the bus voltage reading.
+    pub async fn bus_voltage(&self) -> Result<f32, Error> {
+        let frame = self.wait_for_message(pgn::POWER).await?;
+
+        let power = Power::try_from(frame.data())?;
+
+        let reading = SaeEV06::new(power.bus_voltage().into());
+
+        let Some(reading) = reading.as_f32() else {
+            return Err(Error::J1939Transport(
+                "could not convert parameter to real value".to_string(),
+            ));
+        };
+
+        Ok(reading)
+    }
+
+    /// Get the bus current reading.
+    pub async fn bus_current(&self) -> Result<f32, Error> {
+        let frame = self.wait_for_message(pgn::POWER).await?;
+
+        let power = Power::try_from(frame.data())?;
+
+        let reading = SaeEC06::new(power.bus_current().into());
+
+        let Some(reading) = reading.as_f32() else {
+            return Err(Error::J1939Transport(
+                "could not convert parameter to real value".to_string(),
+            ));
+        };
+
+        Ok(reading)
     }
 
     /// Perform the firmware update process.

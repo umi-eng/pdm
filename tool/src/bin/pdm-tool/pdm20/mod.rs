@@ -1,4 +1,6 @@
 pub mod analog;
+pub mod bus_current;
+pub mod bus_voltage;
 pub mod current;
 pub mod output;
 pub mod output_econ;
@@ -38,6 +40,8 @@ impl Cmd {
             Subcommand::OutputEcon(cmd) => cmd.run(pdm).await,
             Subcommand::OutputHeartbeat(cmd) => cmd.run(pdm).await,
             Subcommand::Analog(cmd) => cmd.run(pdm).await,
+            Subcommand::BusVoltage(cmd) => cmd.run(pdm).await,
+            Subcommand::BusCurrent(cmd) => cmd.run(pdm).await,
             Subcommand::Current(cmd) => cmd.run(pdm).await,
             Subcommand::Update(cmd) => cmd.run(pdm).await,
             Subcommand::Restart(cmd) => cmd.run(pdm).await,
@@ -56,6 +60,10 @@ enum Subcommand {
     OutputHeartbeat(output_heartbeat::Cmd),
     /// Read analog inputs
     Analog(analog::Cmd),
+    /// Read bus voltage
+    BusVoltage(bus_voltage::Cmd),
+    /// Read bus current
+    BusCurrent(bus_current::Cmd),
     /// Read output current
     Current(current::Cmd),
     /// Update firmware
