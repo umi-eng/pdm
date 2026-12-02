@@ -3327,7 +3327,7 @@ checksum = "ca77d41ab27e3fa45df42043f96c79b80c6d8632eed906b54681d8d47ab00623"
 
 [[package]]
 name = "umi-pdm"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "embedded-can",
  "log",
@@ -3341,7 +3341,7 @@ dependencies = [
 
 [[package]]
 name = "umi-pdm-messages"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "bitvec",
  "dbc-codegen",
@@ -3352,7 +3352,7 @@ dependencies = [
 
 [[package]]
 name = "umi-pdm-tool"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "clap",

@@ -1,7 +1,7 @@
 [package]
 name = "umi-pdm"
 description = "Rust library for interfacing with UMI power distribution modules"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 repository = "https://github.com/umi-eng/pdm"
 license = "MPL-2.0"
