@@ -1,0 +1,61 @@
+name: Publish Crates
+
+on:
+  push:
+    tags: ['crates/v[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to publish (defaults to the selected crates/v* tag)'
+        required: false
+        type: string
+      dry_run:
+        description: 'Run pre-flight checks only'
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: publish-crates
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    name: Continuous Integration
+    uses: ./.github/workflows/ci.yaml
+
+  publish:
+    name: Publish to crates.io
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.version && format('crates/v{0}', inputs.version) || github.ref }}
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+      - name: Cache Rust
+        uses: Swatinem/rust-cache@v2
+      - name: Authenticate with crates.io
+        if: ${{ !inputs.dry_run }}
+        id: auth
+        uses: rust-lang/crates-io-auth-action@v1
+      - name: Determine version
+        id: version
+        env:
+          VERSION: ${{ inputs.version || github.ref_name }}
+        run: echo "version=${VERSION#crates/v}" >> "$GITHUB_OUTPUT"
+      - name: Publish crates
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: |
+          args=()
+          if [[ "${{ inputs.dry_run }}" == "true" ]]; then
+            args+=(--dry-run)
+          fi
+          ./scripts/publish-crates.sh "${args[@]}" "${{ steps.version.outputs.version }}"
