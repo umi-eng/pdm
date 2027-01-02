@@ -337,9 +337,9 @@ checksum = "b35204fbdc0b3f4446b89fc1ac2cf84a8a68971995d0bf2e925ec7cd960f9cb3"
 
 [[package]]
 name = "can-dbc"
-version = "10.0.0"
+version = "12.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e39bde77280df32da397aaabc992cd252639af9cec2dff19f293668a9c0c162f"
+checksum = "7e4282ed650cd033c7c558ffd9629561e937d832ee3c65b328a8ff286be13f54"
 dependencies = [
  "can-dbc-pest",
  "serde",
@@ -348,9 +348,9 @@ dependencies = [
 
 [[package]]
 name = "can-dbc-pest"
-version = "0.8.0"
+version = "0.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "598a39f5454c5c1b2dfad86f162a0a982aee85d09503b25834a6e9976dcf0eb0"
+checksum = "07ebe24b38bb46b1eaf236479787910a26b2a0361ce3a77d89850ed61eba3cbd"
 dependencies = [
  "encoding_rs",
  "pest",
@@ -626,9 +626,9 @@ dependencies = [
 
 [[package]]
 name = "dbc-codegen"
-version = "0.4.0"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e956541b8e71f4914fab0b6b1dda6f6d5c261ea53ab1c0fcac155050a5df971a"
+checksum = "5fc59e849eeb87099b252c2a7b0bbe14b0be6e80b54e4db170c74652bf62e4b9"
 dependencies = [
  "anyhow",
  "can-dbc",
@@ -637,6 +637,7 @@ dependencies = [
  "quote",
  "syn 3.0.10",
  "typed-builder",
+ "unicode-ident",
 ]
 
 [[package]]
@@ -1149,7 +1150,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2596,7 +2597,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3370,9 +3371,9 @@ dependencies = [
 
 [[package]]
 name = "unicode-ident"
-version = "1.0.22"
+version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9312f7c4f6ff9069b165498234ce8be658059c6728633667c526e27dc2cf1df5"
+checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
 
 [[package]]
 name = "unicode-segmentation"
